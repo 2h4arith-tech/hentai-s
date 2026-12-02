@@ -1,0 +1,48 @@
+[
+  {
+    "id": "work-1",
+    "code": "1",
+    "title": "فتاة المقهى",
+    "type": "مانجا",
+    "status": "مكتمل",
+    "language": "عربي",
+    "tags": [
+      "ملون",
+      "دراما",
+      "رومانسي"
+    ],
+    "story": "..",
+    "cover": "imgs\/1\/cover.jpg",
+    "chapters": [
+      {
+        "id": "ch-1",
+        "title": "الفصل 1",
+        "pages": [
+          "imgs\/1\/01.webp",
+          "imgs\/1\/02.webp",
+          "imgs\/1\/03.webp",
+          "imgs\/1\/04.webp",
+          "imgs\/1\/05.webp",
+          "imgs\/1\/06.webp",
+          "imgs\/1\/07.webp",
+          "imgs\/1\/08.webp",
+          "imgs\/1\/09.webp",
+          "imgs\/1\/10.webp",
+          "imgs\/1\/11.webp",
+          "imgs\/1\/12.webp",
+          "imgs\/1\/13.webp",
+          "imgs\/1\/14.webp",
+          "imgs\/1\/15.webp",
+          "imgs\/1\/16.webp",
+          "imgs\/1\/17.webp",
+          "imgs\/1\/18.webp",
+          "imgs\/1\/19.webp",
+          "imgs\/1\/20.webp",
+          "imgs\/1\/21.webp",
+          "imgs\/1\/22.webp",
+          "imgs\/1\/23.webp"
+        ]
+      }
+    ]
+  }
+]

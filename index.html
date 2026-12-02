@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hentai.s</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ageModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>تنبيه عمري (+18)</h2>
+      <p>هذا المحتوى مخصص للبالغين فقط. يرجى تأكيد أن عمرك 18 عاماً أو أكثر للمتابعة.</p>
+      <div class="modal-actions">
+        <button type="button" id="confirmAgeBtn" class="btn btn-primary">تأكيد العمر (+18)</button>
+        <button type="button" id="declineAgeBtn" class="btn">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="القائمة الجانبية">
+    <div class="drawer-header">
+      <h2>القائمة الجانبية</h2>
+      <button type="button" id="closeDrawerBtn" class="btn">✕</button>
+    </div>
+
+    <div class="drawer-block">
+      <div class="drawer-label">التصنيفات الموحدة</div>
+      <div id="drawerCategories" class="drawer-pills"></div>
+    </div>
+
+    <div class="drawer-block">
+      <div class="drawer-label">العدادات والإحصائيات</div>
+      <div class="stat-row">
+        <span>إجمالي الأعمال:</span>
+        <strong id="statTotalWorks">0</strong>
+      </div>
+      <div class="stat-row">
+        <span>أعمال بدأت قراءتها:</span>
+        <strong id="statStartedWorks">0</strong>
+      </div>
+      <div class="stat-row">
+        <span>الوسم الأكثر تفضيلاً:</span>
+        <strong id="statTopTag">-</strong>
+      </div>
+    </div>
+
+    <div class="drawer-block drawer-actions">
+      <button type="button" id="clearHistoryBtn" class="btn">مسح سجل القراءة 🗑️</button>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <button type="button" id="openDrawerBtn" class="btn" aria-label="فتح القائمة الجانبية">☰</button>
+        <a href="index.html" class="brand">
+          <span>Hentai.s</span>
+          <span class="brand-badge">S</span>
+        </a>
+      </div>
+
+      <div class="header-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="ابحث بالاسم، الكود (#1001)، أو التصنيف..."
+          autocomplete="off"
+        />
+        <button type="button" id="randomBtn" class="btn btn-primary">عشوائي</button>
+      </div>
+    </div>
+
+    <div class="filter-bar-wrap">
+      <div id="unifiedCategoriesBar" class="quick-filters" aria-label="التصنيفات الموحدة والمشهورة"></div>
+      <div id="tagsStrip" class="tags-strip" aria-label="وسوم إضافية"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="recommendedSection" class="hidden">
+      <div class="section-header">
+        <h2 class="section-title">مقترح لك حسب اهتماماتك</h2>
+        <span class="section-count">توصيات محلية</span>
+      </div>
+      <div id="recommendedGrid" class="works-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h1 class="section-title">أحدث الأعمال والمعارض</h1>
+        <span id="resultsCount" class="section-count"></span>
+      </div>
+      <div id="mainWorksGrid" class="works-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

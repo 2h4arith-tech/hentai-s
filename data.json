@@ -44,5 +44,46 @@
         ]
       }
     ]
+  },
+  {
+    "id": "work-2",
+    "code": "2",
+    "title": "هل الكاميرا تعمل؟",
+    "type": "مانجا",
+    "status": "مكتمل",
+    "language": "عربي",
+    "tags": [
+      "ميلف",
+      "إذلال"
+    ],
+    "story": "سأقوم بإدخاله اليوم كالمعتاد، حسناً؟",
+    "cover": "imgs\/2\/cover.jpg",
+    "chapters": [
+      {
+        "id": "ch-1",
+        "title": "الفصل 1",
+        "pages": [
+          "imgs\/2\/01.webp",
+          "imgs\/2\/02.webp",
+          "imgs\/2\/03.webp",
+          "imgs\/2\/04.webp",
+          "imgs\/2\/05.webp",
+          "imgs\/2\/06.webp",
+          "imgs\/2\/07.webp",
+          "imgs\/2\/08.webp",
+          "imgs\/2\/09.webp",
+          "imgs\/2\/10.webp",
+          "imgs\/2\/11.webp",
+          "imgs\/2\/12.webp",
+          "imgs\/2\/13.webp",
+          "imgs\/2\/14.webp",
+          "imgs\/2\/15.webp",
+          "imgs\/2\/16.webp",
+          "imgs\/2\/17.webp",
+          "imgs\/2\/18.webp",
+          "imgs\/2\/19.webp"
+        ]
+      }
+    ]
   }
 ]

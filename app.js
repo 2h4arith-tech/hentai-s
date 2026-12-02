@@ -160,12 +160,12 @@ function normalizeWork(item) {
     code: String(item.code || item.id || '0000'),
     title: String(item.title || 'بدون عنوان'),
     alt_title: String(item.alt_title || ''),
-    category: String(item.category || 'مانجا'),
+    category: String(item.type || item.category || 'مانجا'),
     status: String(item.status || 'مكتمل'),
     language: String(item.language || 'عربي'),
     tags: Array.isArray(item.tags) ? item.tags : [],
     cover: String(item.cover || 'https://placehold.co/400x560/18181b/ffffff?text=Cover'),
-    synopsis: String(item.synopsis || 'لا توجد نبذة متاحة لهذا العمل حالياً.'),
+    synopsis: String(item.story || item.synopsis || 'لا توجد نبذة متاحة لهذا العمل حالياً.'),
     chapters,
     totalPages
   };
@@ -606,17 +606,39 @@ if (document.getElementById('galleryContainer')) {
         )
         .join('');
 
-      const firstCh = work.chapters[0] || { id: 'ch-1', pages: [] };
-      const thumbsHtml = firstCh.pages
-        .map(
-          (pageUrl, idx) => `
-            <a href="reader.html?id=${encodeURIComponent(work.id)}&ch=${encodeURIComponent(firstCh.id)}&page=${idx}" class="thumb-card">
-              <img src="${escapeAttr(pageUrl)}" alt="صفحة ${idx + 1}" loading="lazy" />
-              <div class="thumb-num">صفحة ${idx + 1}</div>
-            </a>
-          `
-        )
-        .join('');
+      let selectedPreviewChIdx = 0;
+
+      function renderChapterPreviewSection(chIdx) {
+        selectedPreviewChIdx = Math.max(0, Math.min(chIdx, work.chapters.length - 1));
+        const activeCh = work.chapters[selectedPreviewChIdx] || { id: 'ch-1', title: 'الفصل 1', pages: [] };
+
+        const switcherButtonsHtml = work.chapters
+          .map((ch, idx) => {
+            const activeCls = idx === selectedPreviewChIdx ? 'chip active' : 'chip';
+            return `<button type="button" class="${activeCls}" data-preview-ch="${idx}">${escapeHtml(ch.title)} (${ch.pages.length})</button>`;
+          })
+          .join('');
+
+        const thumbsHtml = activeCh.pages
+          .map(
+            (pageUrl, idx) => `
+              <a href="reader.html?id=${encodeURIComponent(work.id)}&ch=${encodeURIComponent(activeCh.id)}&page=${idx}" class="thumb-card">
+                <img src="${escapeAttr(pageUrl)}" alt="صفحة ${idx + 1}" loading="lazy" />
+                <div class="thumb-num">صفحة ${idx + 1}</div>
+              </a>
+            `
+          )
+          .join('');
+
+        return `
+          <div class="section-header">
+            <h2 class="section-title">معاينة الصفحات (${escapeHtml(activeCh.title)})</h2>
+            <span class="section-count">${activeCh.pages.length} صفحة · اضغط لفتحها</span>
+          </div>
+          <div class="quick-filters" style="margin-bottom: 12px;">${switcherButtonsHtml}</div>
+          <div class="thumbs-grid">${thumbsHtml || '<div class="empty-state" style="grid-column: 1 / -1;">لا توجد صفحات متاحة لهذا الفصل.</div>'}</div>
+        `;
+      }
 
       galleryContainer.innerHTML = `
         <section class="gallery-hero">
@@ -660,14 +682,24 @@ if (document.getElementById('galleryContainer')) {
           <div class="chapters-list">${chaptersHtml}</div>
         </section>
 
-        <section>
-          <div class="section-header">
-            <h2 class="section-title">معاينة الصفحات (${escapeHtml(firstCh.title)})</h2>
-            <span class="section-count">اضغط على أي صفحة لفتحها</span>
-          </div>
-          <div class="thumbs-grid">${thumbsHtml}</div>
+        <section id="chapterPreviewSection">
+          ${renderChapterPreviewSection(0)}
         </section>
       `;
+
+      const previewSectionEl = document.getElementById('chapterPreviewSection');
+      function bindPreviewSwitcher() {
+        previewSectionEl?.querySelectorAll('[data-preview-ch]').forEach((btn) => {
+          btn.onclick = function () {
+            const idx = parseInt(btn.getAttribute('data-preview-ch') || '0', 10);
+            if (previewSectionEl) {
+              previewSectionEl.innerHTML = renderChapterPreviewSection(idx);
+              bindPreviewSwitcher();
+            }
+          };
+        });
+      }
+      bindPreviewSwitcher();
 
       const similar = getSimilarWorks(work, works, 4);
       if (similarGrid) {

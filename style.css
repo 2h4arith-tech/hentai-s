@@ -323,6 +323,32 @@ input {
   }
 }
 
+/* Horizontal Carousel Strip for Recommended Works */
+.works-grid.rec-carousel {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 12px;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.works-grid.rec-carousel .work-card {
+  flex: 0 0 155px;
+  min-width: 155px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .works-grid.rec-carousel .work-card {
+    flex: 0 0 185px;
+    min-width: 185px;
+  }
+}
+
 .work-card {
   background: var(--card);
   border: 1px solid var(--border);

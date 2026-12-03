@@ -4,6 +4,8 @@ const STORAGE_KEYS = {
   PROGRESS_PREFIX: 'reader_progress_'
 };
 
+const FEATURED_WORK_CODES = ['1', '2', '3', '8', '5'];
+
 const POPULAR_CATEGORIES = [
   'الكل',
   'مكتمل',
@@ -222,22 +224,33 @@ function getTopPreferredTag() {
   }
 }
 
-function getPersonalizedWorks(works) {
+function getPersonalizedWorks(works, fallbackCount = 6) {
+  if (!Array.isArray(works) || works.length === 0) return [];
   try {
     const weights = JSON.parse(safeGetStorage(STORAGE_KEYS.TAG_WEIGHTS) || '{}');
-    if (Object.keys(weights).length === 0) return [];
+    const hasWeights = Object.keys(weights).length > 0;
 
-    return works
-      .map((work) => {
-        const score = work.tags.reduce((sum, tag) => sum + (weights[tag] || 0), 0);
-        return { work, score };
-      })
-      .filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 6)
-      .map((entry) => entry.work);
+    if (hasWeights) {
+      const scored = works
+        .map((work) => {
+          const score = work.tags.reduce((sum, tag) => sum + (weights[tag] || 0), 0);
+          return { work, score };
+        })
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, fallbackCount)
+        .map((entry) => entry.work);
+
+      if (scored.length > 0) return scored;
+    }
+
+    const featured = FEATURED_WORK_CODES
+      .map((code) => works.find((w) => String(w.code) === code || String(w.id) === `work-${code}`))
+      .filter(Boolean);
+
+    return featured.length > 0 ? featured : works.slice(0, fallbackCount);
   } catch (e) {
-    return [];
+    return works.slice(0, fallbackCount);
   }
 }
 
@@ -478,12 +491,14 @@ if (document.getElementById('mainWorksGrid')) {
 
   function renderRecommended() {
     if (!recSection || !recGrid) return;
-    const recommended = getPersonalizedWorks(allWorks);
+    const recommended = getPersonalizedWorks(allWorks, 6);
     if (recommended.length === 0) {
       recSection.classList.add('hidden');
+      recGrid.classList.remove('rec-carousel');
       return;
     }
     recSection.classList.remove('hidden');
+    recGrid.classList.add('rec-carousel');
     recGrid.innerHTML = recommended.map(buildWorkCardHTML).join('');
   }
 
